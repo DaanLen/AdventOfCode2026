@@ -1,14 +1,9 @@
-use std::io;
+mod day1;
+
+use crate::day1::day1_1;
 
 fn main() {
-    println!("Guess the number!");
+    println!("Lets GOOOO!");
 
-    println!("Please input the day.");
-
-    let mut guess = String::new();
-
-    io::stdin()
-        .read_line(&mut guess)
-        .expect("Failed to read line");
-    println!("Your input: {guess}");
+    day1_1::solve_problem();
 }
