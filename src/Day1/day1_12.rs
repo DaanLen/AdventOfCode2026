@@ -26,19 +26,34 @@ pub fn solve_problem() {
         .iter()
         .enumerate()
         .map(|(idx, &val)| (idx, val))
+        .filter(|&(_, val)| val > 0)
         .collect();
 
+    println!("The index usages are: {:?}", indexed_usage);
     indexed_usage.sort_by(|a, b| b.1.cmp(&a.1));
 
     let top_3_indices: Vec<usize> = indexed_usage
         .iter()
         .take(3)
-        .map(|(idx, _)| *idx)
+        .map(|&(idx, _)| idx)
         .collect();
 
     println!("The indices of the 3 highest values are: {:?}", top_3_indices);
 
     let result: usize = top_3_indices.iter().product();
+    println!("The product of these indices is: {}", result);
+
+    indexed_usage.sort_by(|a, b| a.1.cmp(&b.1));
+
+    let bottom_3_indices: Vec<usize> = indexed_usage
+        .iter()
+        .take(3)
+        .map(|&(idx, _)| idx)
+        .collect();
+
+    println!("The indices of the 3 lowest values are: {:?}", bottom_3_indices);
+
+    let result: usize = bottom_3_indices.iter().product();
     println!("The product of these indices is: {}", result);
 }
 
