@@ -1,10 +1,11 @@
 mod day1;
 mod day2;
+mod day3;
 
-use crate::day2::day2_2;
+use crate::day3::day3_1;
 
 fn main() {
     println!("Lets GOOOO!");
 
-    day2_2::solve_problem();
+    day3_1::solve_problem();
 }
